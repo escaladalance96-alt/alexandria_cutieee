@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Christmas Surprise</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            overflow: hidden;
+        }
+
+        /* FIRST SCREEN */
+        #home {
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #913333;
+            font-size: 60px;
+            letter-spacing: 8px;
+            line-height: 1.7;
+        }
+
+        .open-btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 20px 45px;
+            background: #328b91;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 18px;
+            letter-spacing: 3px;
+            cursor: pointer;
+        }
+
+        .open-btn:hover,
+        .back-btn:hover {
+            background: #205e64;
+        }
+
+        .tree {
+            font-size: 250px;
+        }
+
+        /* SECOND SCREEN */
+        #greeting {
+            display: none;
+            min-height: 100vh;
+            background: #fdf8f0;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        #greeting h1 {
+            font-family: cursive;
+            font-size: 42px;
+            letter-spacing: 1px;
+            line-height: 1.5;
+        }
+
+        .tulip {
+            font-size: 120px;
+            animation: bloom 2s infinite alternate;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            padding: 12px 25px;
+            background: #328b91;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        @keyframes bloom {
+            from {
+                transform: scale(0.9);
+            }
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        .snow {
+            position: fixed;
+            top: -20px;
+            color: #80cce0;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+
+            .tree {
+                font-size: 130px;
+            }
+
+            #greeting h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FIRST SCREEN -->
+    <section id="home">
+
+        <div class="container">
+
+            <div>
+                <h1>
+                    MERRY<br>
+                    CHRISTMAS
+                </h1>
+
+                <button class="open-btn" onclick="openGift()">
+                    OPEN
+                </button>
+            </div>
+
+            <div class="tree">🎄</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECOND SCREEN -->
+    <section id="greeting">
+
+        <button class="back-btn" onclick="goBack()">
+            ← BACK
+        </button>
+
+        <div class="tulip">🌷</div>
+
+        <h1>
+            Merry Christmas<br>
+            Maria Alexandria! 🎄
+        </h1>
+
+        <p>Wishing you a wonderful Christmas!</p>
+
+    </section>
+
+
+    <script>
+
+        function openGift() {
+
+            document.getElementById("home").style.display = "none";
+
+            document.getElementById("greeting").style.display = "flex";
+
+            // Create falling snow
+            for (let i = 0; i < 40; i++) {
+
+                let snow = document.createElement("div");
+
+                snow.className = "snow";
+                snow.innerHTML = "❄";
+
+                snow.style.left = Math.random() * 100 + "vw";
+
+                snow.style.animationDuration =
+                    (3 + Math.random() * 5) + "s";
+
+                snow.style.animationDelay =
+                    Math.random() * 5 + "s";
+
+                snow.style.fontSize =
+                    (10 + Math.random() * 15) + "px";
+
+                document.body.appendChild(snow);
+            }
+        }
+
+        function goBack() {
+
+            document.getElementById("greeting").style.display = "none";
+
+            document.getElementById("home").style.display = "block";
+
+            // Remove snow
+            document.querySelectorAll(".snow").forEach(snow => {
+                snow.remove();
+            });
+        }
+
+    </script>
+
+</body>
+</html>
